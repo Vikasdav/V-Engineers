@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venkatadri Engineering Solutions | Advanced Earthing & Lightning Protection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-primary: #030712; /* gray-950 */
+            --bg-secondary: #111827; /* gray-900 */
+            --bg-card: #1f2937; /* gray-800 */
+            --text-primary: #d1d5db; /* gray-300 */
+            --text-secondary: #9ca3af; /* gray-400 */
+            --accent-color: #0891b2; /* cyan-600 */
+            --accent-hover: #06b6d4; /* cyan-500 */
+            --border-color: #374151; /* gray-700 */
+        }
+
+        html.theme-light {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9fafb; /* gray-50 */
+            --bg-card: #ffffff;
+            --text-primary: #111827; /* gray-900 */
+            --text-secondary: #4b5563; /* gray-600 */
+            --accent-color: #0891b2;
+            --accent-hover: #06b6d4;
+            --border-color: #e5e7eb; /* gray-200 */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .hero-bg {
+            background: linear-gradient(45deg, #ef4444, #db2777, #0891b2, #0ea5e9);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 0;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(3, 7, 18, 0.7);
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        .section-title {
+            position: relative;
+            padding-bottom: 1rem;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+        .center-title::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.4s ease, border-color 0.3s ease;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+        }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 30px rgba(8, 145, 178, 0.3);
+            border-color: var(--accent-color);
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+            padding-bottom: 8px;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent-color);
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--accent-color);
+            transition: width 0.3s ease-in-out;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal-backdrop.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            padding: 2.5rem;
+            border-radius: 0.75rem;
+            max-width: 95%;
+            width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.95) translateY(20px);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        .modal-backdrop.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+        .loader {
+            border: 5px solid #374151;
+            border-top: 5px solid var(--accent-color);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: scale(1.05);
+        }
+        .form-input.invalid {
+            border-color: #ef4444; /* red-500 */
+        }
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-100%); }
+        }
+        .scrolling-wrapper {
+            display: flex;
+            flex-shrink: 0;
+            animation: scroll 120s linear infinite;
+        }
+        .scrolling-container:hover .scrolling-wrapper {
+            animation-play-state: paused;
+        }
+        .logo-item {
+            width: auto;
+            padding: 0 2rem;
+        }
+        .logo-item span {
+            filter: grayscale(100%);
+            opacity: 0.6;
+            transition: filter 0.3s ease, opacity 0.3s ease, color 0.3s ease;
+            color: #9ca3af;
+            white-space: nowrap;
+        }
+        .logo-item:hover span {
+            filter: grayscale(0%);
+            opacity: 1;
+            color: #ffffff;
+        }
+        .social-icon {
+            color: #9ca3af;
+            transition: color 0.3s ease;
+        }
+        .social-icon:hover {
+            color: var(--brand-color);
+        }
+        #accessibility-panel {
+            transition: transform 0.3s ease-in-out;
+        }
+        .faq-item .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, padding 0.5s ease;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 300px; /* Adjust as needed */
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+        .faq-item .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        .faq-item.open .faq-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-gray-950">
+
+    <!-- Header -->
+    <header class="bg-gray-950/80 backdrop-blur-lg shadow-lg fixed top-0 left-0 right-0 z-50">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-3">
+                <span data-lang-key="companyName" class="text-2xl font-poppins font-bold text-white">Venkatadri <span class="text-cyan-500">Engineering Solutions</span></span>
+            </a>
+            <div class="hidden lg:flex items-center space-x-6" id="main-nav">
+                <a href="#about" class="nav-link font-semibold text-gray-300" data-lang-key="navAbout">About</a>
+                <a href="#products" class="nav-link font-semibold text-gray-300" data-lang-key="navProducts">Products</a>
+                <a href="#clients" class="nav-link font-semibold text-gray-300" data-lang-key="navClients">Clients</a>
+                <a href="#projects" class="nav-link font-semibold text-gray-300" data-lang-key="navProjects">Projects</a>
+                <a href="#testimonials" class="nav-link font-semibold text-gray-300" data-lang-key="navTestimonials">Testimonials</a>
+                <a href="#faq" class="nav-link font-semibold text-gray-300" data-lang-key="navFaq">FAQ</a>
+                <a href="#blog" class="nav-link font-semibold text-gray-300" data-lang-key="navBlog">Blog</a>
+                <a href="#careers" class="nav-link font-semibold text-gray-300" data-lang-key="navCareers">Careers</a>
+            </div>
+            <a href="#contact" class="hidden lg:inline-block border-2 border-cyan-500 text-cyan-500 hover:bg-cyan-500 hover:text-white font-bold py-2 px-6 rounded-md transition duration-300" data-lang-key="navContact">Contact Us</a>
+            <button id="mobile-menu-button" class="lg:hidden flex items-center p-2 text-gray-300">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="lg:hidden hidden px-6 pb-4 bg-gray-950 border-t border-gray-800">
+            <a href="#about" class="mobile-nav-link block py-2.5 text-gray-300 hover:text-cyan-500 font-semibold" data-lang-key="navAbout">About</a>
+            <a href="#products" class="mobile-nav-link block py-2.5 text-gray-300 hover:text-cyan-500 font-semibold" data-lang-key="navProducts">Products</a>
+            <a href="#clients" class="mobile-nav-link block py-2.5 text-gray-300 hover:text-cyan-500 font-semibold" data-lang-key="navClients">Clients</a>
+            <a href="#projects" class="mobile-nav-link block py-2.5 text-gray-300 hover:text-cyan-500 font-semibold" data-lang-key="navProjects">Projects</a>
+            <a href="#testimonials" class="mobile-nav-link block py-2.5 text-gray-300 hover:text-cyan-500 font-semibold" data-lang-key="navTestimonials">Testimonials</a>
+            <a href="#faq" class="mobile-nav-link block py-2.5 text-gray-300 hover:text-cyan-500 font-semibold" data-lang-key="navFaq">FAQ</a>
+            <a href="#blog" class="mobile-nav-link block py-2.5 text-gray-300 hover:text-cyan-500 font-semibold" data-lang-key="navBlog">Blog</a>
+            <a href="#careers" class="mobile-nav-link block py-2.5 text-gray-300 hover:text-cyan-500 font-semibold" data-lang-key="navCareers">Careers</a>
+            <a href="#contact" class="mobile-nav-link block mt-2 w-full text-center bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-2.5 px-6 rounded-md transition duration-300" data-lang-key="navContact">Contact Us</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="hero-bg"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-content container mx-auto px-6 h-full flex flex-col justify-center text-left">
+                <h1 data-lang-key="heroTitle" class="text-4xl md:text-6xl font-poppins font-bold leading-tight mb-4 max-w-3xl text-white">Securing India's Future with Advanced Electrical Safety</h1>
+                <p data-lang-key="heroSubtitle" class="text-lg md:text-xl text-slate-200 mb-10 max-w-2xl">Venkatadri Engineering Solutions: Your trusted partner in precision-engineered earthing and lightning protection solutions.</p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#products" class="btn-primary" data-lang-key="heroButton">Discover Our Products</a>
+                    <a href="#advisor" class="bg-transparent border-2 border-white text-white font-semibold py-3 px-6 rounded-md hover:bg-white hover:text-black transition duration-300" data-lang-key="heroAdvisorButton">Solution Advisor</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="py-28 bg-gray-950 text-gray-300">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-4xl mx-auto">
+                     <h2 data-lang-key="aboutTitle" class="text-4xl font-poppins font-bold section-title center-title text-white">About Venkatadri Engineering Solutions</h2>
+                     <p data-lang-key="aboutText" class="text-lg text-gray-400 mt-8">Venkatadri Engineering Solutions stands at the forefront of electrical safety in India, dedicated to protecting life and property through superior earthing and lightning protection systems. Our mission is to deliver technologically advanced, maintenance-free solutions across diverse sectors. With an unwavering commitment to innovation, quality, and customer satisfaction, our expert team leverages deep industry knowledge to engineer systems that set the benchmark for safety and performance nationwide.</p>
+                </div>
+                <div class="mt-16 max-w-5xl mx-auto">
+                    <h3 class="text-3xl font-bold text-center text-white mb-10">Our Core Principles</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                        <div class="bg-gray-900 p-8 rounded-lg border border-gray-700 fade-in-up">
+                            <i class="fas fa-shield-alt text-cyan-400 text-4xl mb-4"></i>
+                            <h4 class="text-xl font-bold text-white mb-2">Uncompromising Safety</h4>
+                            <p class="text-gray-400">Our primary goal is the protection of life and property. Every product is engineered and tested to exceed the highest safety standards.</p>
+                        </div>
+                        <div class="bg-gray-900 p-8 rounded-lg border border-gray-700 fade-in-up" style="animation-delay: 0.2s;">
+                            <i class="fas fa-lightbulb text-cyan-400 text-4xl mb-4"></i>
+                            <h4 class="text-xl font-bold text-white mb-2">Continuous Innovation</h4>
+                            <p class="text-gray-400">We invest in R&D to stay ahead of industry trends, delivering cutting-edge, reliable, and maintenance-free solutions.</p>
+                        </div>
+                        <div class="bg-gray-900 p-8 rounded-lg border border-gray-700 fade-in-up" style="animation-delay: 0.4s;">
+                            <i class="fas fa-handshake text-cyan-400 text-4xl mb-4"></i>
+                            <h4 class="text-xl font-bold text-white mb-2">Customer Partnership</h4>
+                            <p class="text-gray-400">We work collaboratively with our clients, offering expert consultation to provide tailored solutions that meet their specific needs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Products & Solutions Section -->
+        <section id="products" class="py-28 bg-gray-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center">
+                    <h2 class="text-4xl font-poppins font-bold section-title center-title text-white" data-lang-key="productsTitle">Our Products & Solutions</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mt-16">
+                    <div class="bg-gray-950 rounded-xl overflow-hidden card-hover fade-in-up border border-gray-800">
+                        <div class="p-8">
+                            <i class="fas fa-flask text-4xl text-cyan-400 mb-4"></i>
+                            <h3 class="text-2xl font-poppins font-bold mb-3 text-white" data-lang-key="product1Title">Advanced Earthing Compound</h3>
+                            <p class="text-gray-400" data-lang-key="product1Text">A superior backfill material that significantly reduces soil resistivity for a long-lasting, low-resistance earth connection.</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-950 rounded-xl overflow-hidden card-hover fade-in-up border border-gray-800" style="animation-delay: 0.1s;">
+                        <div class="p-8">
+                           <i class="fas fa-layer-group text-4xl text-cyan-400 mb-4"></i>
+                            <h3 class="text-2xl font-poppins font-bold mb-3 text-white" data-lang-key="product2Title">Advanced Earthing Electrodes</h3>
+                            <p class="text-gray-400" data-lang-key="product2Text">Maintenance-free, corrosion-resistant electrodes including Pipe-in-Pipe, Strip-in-Pipe, and Copper Bonded Rods.</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-950 rounded-xl overflow-hidden card-hover fade-in-up border border-gray-800" style="animation-delay: 0.2s;">
+                        <div class="p-8">
+                           <i class="fas fa-bolt text-4xl text-cyan-400 mb-4"></i>
+                            <h3 class="text-2xl font-poppins font-bold mb-3 text-white" data-lang-key="product3Title">Lightning Arresters</h3>
+                            <p class="text-gray-400" data-lang-key="product3Text">State-of-the-art ESE & Franklin Rod systems to control lightning strikes and protect structures from catastrophic damage.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Clients Section -->
+        <section id="clients" class="py-28 bg-gray-950">
+            <div class="container mx-auto px-6">
+                <div class="text-center">
+                    <h2 class="text-4xl font-poppins font-bold section-title center-title text-white" data-lang-key="clientsTitle">Trusted by Industry Leaders</h2>
+                    <p class="text-lg text-gray-400 max-w-3xl mx-auto mt-8" data-lang-key="clientsSubtitle">We are proud to partner with leading companies across India, providing them with robust and reliable electrical safety solutions.</p>
+                </div>
+            </div>
+            <div class="mt-16 w-full inline-flex flex-nowrap overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-200px),transparent_100%)] scrolling-container">
+                <div class="scrolling-wrapper">
+                    <div class="logo-item flex-shrink-0 flex items-center justify-center"><span class="text-2xl font-semibold">Cronus Pharmaceuticals</span></div>
+                    <div class="logo-item flex-shrink-0 flex items-center justify-center"><span class="text-2xl font-semibold">RGIA</span></div>
+                    <div class="logo-item flex-shrink-0 flex items-center justify-center"><span class="text-2xl font-semibold">Hetero Labs</span></div>
+                    <div class="logo-item flex-shrink-0 flex items-center justify-center"><span class="text-2xl font-semibold">VNR College</span></div>
+                    <div class="logo-item flex-shrink-0 flex items-center justify-center"><span class="text-2xl font-semibold">T-Hub</span></div>
+                    <div class="logo-item flex-shrink-0 flex items-center justify-center"><span class="text-2xl font-semibold">Wipro</span></div>
+                    <div class="logo-item flex-shrink-0 flex items-center justify-center"><span class="text-2xl font-semibold">Amazon</span></div>
+                    <div class="logo-item flex-shrink-0 flex items-center justify-center"><span class="text-2xl font-semibold">Tata</span></div>
+                    <div class="logo-item flex-shrink-0 flex items-center justify-center"><span class="text-2xl font-semibold">Mahindra</span></div>
+                    <div class="logo-item flex-shrink-0 flex items-center justify-center"><span class="text-2xl font-semibold">My Home</span></div>
+                    <div class="logo-item flex-shrink-0 flex items-center justify-center"><span class="text-2xl font-semibold">Aparna Constructions</span></div>
+                </div>
+                <div class="scrolling-wrapper" aria-hidden="true">
+                    <div class="logo-item flex-shrink-0 flex items-center justify-center"><span class="text-2xl font-semibold">Cronus Pharmaceuticals</span></div>
+                    <div class="logo-item flex-shrink-0 flex items-center justify-center"><span class="text-2xl font-semibold">RGIA</span></div>
+                    <div class="logo-item flex-shrink-0 flex items-center justify-center"><span class="text-2xl font-semibold">Hetero Labs</span></div>
+                    <div class="logo-item flex-shrink-0 flex items-center justify-center"><span class="text-2xl font-semibold">VNR College</span></div>
+                    <div class="logo-item flex-shrink-0 flex items-center justify-center"><span class="text-2xl font-semibold">T-Hub</span></div>
+                    <div class="logo-item flex-shrink-0 flex items-center justify-center"><span class="text-2xl font-semibold">Wipro</span></div>
+                    <div class="logo-item flex-shrink-0 flex items-center justify-center"><span class="text-2xl font-semibold">Amazon</span></div>
+                    <div class="logo-item flex-shrink-0 flex items-center justify-center"><span class="text-2xl font-semibold">Tata</span></div>
+                    <div class="logo-item flex-shrink-0 flex items-center justify-center"><span class="text-2xl font-semibold">Mahindra</span></div>
+                    <div class="logo-item flex-shrink-0 flex items-center justify-center"><span class="text-2xl font-semibold">My Home</span></div>
+                    <div class="logo-item flex-shrink-0 flex items-center justify-center"><span class="text-2xl font-semibold">Aparna Constructions</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-28 bg-gray-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center">
+                    <h2 class="text-4xl font-poppins font-bold section-title center-title text-white" data-lang-key="projectsTitle">Our Landmark Projects</h2>
+                    <p class="text-lg text-gray-400 max-w-3xl mx-auto mt-8" data-lang-key="projectsSubtitle">Delivering safety and reliability to critical infrastructure across India.</p>
+                </div>
+                <div class="mt-12 max-w-5xl mx-auto">
+                    <div class="flex justify-center mb-8 border-b border-gray-700">
+                        <button id="show-completed-btn" class="project-tab-btn py-4 px-6 text-lg font-semibold border-b-4 border-cyan-500 text-white" data-target="completed-projects">Completed</button>
+                        <button id="show-upcoming-btn" class="project-tab-btn py-4 px-6 text-lg font-semibold border-b-4 border-transparent text-gray-400" data-target="upcoming-projects">Upcoming</button>
+                    </div>
+                    <div id="completed-projects" class="project-content grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="bg-gray-950 p-6 rounded-lg border border-gray-800 fade-in-up">
+                            <h3 class="font-bold text-white text-xl mb-2">Hetero Labs, Hyderabad</h3>
+                            <p class="text-gray-400">Comprehensive ESE lightning protection and chemical earthing for a state-of-the-art pharmaceutical manufacturing unit.</p>
+                        </div>
+                        <div class="bg-gray-950 p-6 rounded-lg border border-gray-800 fade-in-up">
+                            <h3 class="font-bold text-white text-xl mb-2">RGIA Airport, Hyderabad</h3>
+                            <p class="text-gray-400">Upgraded the entire airport's lightning protection system to meet the latest international safety standards.</p>
+                        </div>
+                        <div class="bg-gray-950 p-6 rounded-lg border border-gray-800 fade-in-up">
+                            <h3 class="font-bold text-white text-xl mb-2">Amazon Data Center, Mumbai</h3>
+                            <p class="text-gray-400">Installed a mission-critical, low-resistance earthing grid to protect sensitive servers and data infrastructure.</p>
+                        </div>
+                         <div class="bg-gray-950 p-6 rounded-lg border border-gray-800 fade-in-up">
+                            <h3 class="font-bold text-white text-xl mb-2">L&T Metro Rail, Hyderabad</h3>
+                            <p class="text-gray-400">Provided specialized earthing solutions for the metro viaduct and stations, ensuring commuter safety.</p>
+                        </div>
+                    </div>
+                    <div id="upcoming-projects" class="project-content hidden grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="bg-gray-950 p-6 rounded-lg border border-gray-800">
+                            <h3 class="font-bold text-white text-xl mb-2">Adani Solar Park, Gujarat</h3>
+                            <p class="text-gray-400">Design and implementation of an integrated lightning and surge protection system for a 500 MW solar farm.</p>
+                        </div>
+                        <div class="bg-gray-950 p-6 rounded-lg border border-gray-800">
+                            <h3 class="font-bold text-white text-xl mb-2">Prestige Tech Park, Bangalore</h3>
+                            <p class="text-gray-400">A complete electrical safety solution, including earthing and SPDs, for a new commercial IT park.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-28 bg-gray-950">
+            <div class="container mx-auto px-6">
+                <div class="text-center">
+                    <h2 class="text-4xl font-poppins font-bold section-title center-title text-white" data-lang-key="testimonialsTitle">What Our Clients Say</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mt-16">
+                    <div class="bg-gray-800 p-8 rounded-xl card-hover fade-in-up border border-gray-700">
+                        <i class="fas fa-quote-left text-cyan-500 text-3xl mb-4"></i>
+                        <p class="text-gray-400 mb-6" data-lang-key="testimonial1Text">"The maintenance-free earthing system from Venkatadri has been a game-changer for our facility. The installation was professional, and the performance has been flawless."</p>
+                        <h4 class="text-white font-bold text-lg" data-lang-key="testimonial1Name">Ravi Kumar</h4>
+                        <p class="text-gray-500" data-lang-key="testimonial1Company">Project Manager, Hetero Labs</p>
+                    </div>
+                    <div class="bg-gray-800 p-8 rounded-xl card-hover fade-in-up border border-gray-700" style="animation-delay: 0.2s;">
+                        <i class="fas fa-quote-left text-cyan-500 text-3xl mb-4"></i>
+                        <p class="text-gray-400 mb-6" data-lang-key="testimonial2Text">"We needed a comprehensive lightning protection solution for our new data center. Venkatadri's team provided an expert consultation and a state-of-the-art ESE system."</p>
+                        <h4 class="text-white font-bold text-lg" data-lang-key="testimonial2Name">Priya Sharma</h4>
+                        <p class="text-gray-500" data-lang-key="testimonial2Company">Lead Engineer, T-Hub</p>
+                    </div>
+                    <div class="bg-gray-800 p-8 rounded-xl card-hover fade-in-up border border-gray-700" style="animation-delay: 0.4s;">
+                        <i class="fas fa-quote-left text-cyan-500 text-3xl mb-4"></i>
+                        <p class="text-gray-400 mb-6" data-lang-key="testimonial3Text">"From the initial soil resistivity test to the final installation, Venkatadri Engineering Solutions demonstrated exceptional expertise and professionalism."</p>
+                        <h4 class="text-white font-bold text-lg" data-lang-key="testimonial3Name">Anil Mehta</h4>
+                        <p class="text-gray-500" data-lang-key="testimonial3Company">Chief of Operations, Aparna Constructions</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Knowledge Center Section -->
+        <section id="knowledge-center" class="py-28 bg-gray-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center">
+                    <h2 class="text-4xl font-poppins font-bold section-title center-title text-white" data-lang-key="knowledgeTitle">Knowledge Center</h2>
+                </div>
+                <div class="mt-12 max-w-4xl mx-auto">
+                    <div class="flex justify-center mb-8 border-b border-gray-700">
+                        <button id="show-tips-btn" class="kc-tab-btn py-4 px-6 text-lg font-semibold border-b-4 border-cyan-500 text-white" data-target="tips-content">Daily Safety Tip</button>
+                        <button id="show-facts-btn" class="kc-tab-btn py-4 px-6 text-lg font-semibold border-b-4 border-transparent text-gray-400" data-target="facts-content">Industry Fact</button>
+                    </div>
+                    <div id="tips-content" class="kc-content text-center relative">
+                        <p id="tip-text" class="text-xl text-cyan-300 italic min-h-[6rem] flex items-center justify-center px-12">Loading safety tip...</p>
+                        <button id="refresh-tip-btn" class="absolute top-0 right-0 p-2 text-gray-400 hover:text-white transition" title="Get a new tip">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <div id="facts-content" class="kc-content hidden text-center relative">
+                        <p id="fact-text" class="text-xl text-pink-300 italic min-h-[6rem] flex items-center justify-center px-12">Loading industry fact...</p>
+                        <button id="refresh-fact-btn" class="absolute top-0 right-0 p-2 text-gray-400 hover:text-white transition" title="Get a new fact">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-28 bg-gray-950">
+            <div class="container mx-auto px-6">
+                <div class="text-center">
+                    <h2 class="text-4xl font-poppins font-bold section-title center-title text-white" data-lang-key="faqTitle">Frequently Asked Questions</h2>
+                </div>
+                <div class="mt-12 max-w-3xl mx-auto space-y-4">
+                    <div class="faq-item bg-gray-900 border border-gray-800 rounded-lg">
+                        <button class="faq-question w-full flex justify-between items-center text-left p-6">
+                            <span class="text-lg font-semibold text-white">What makes your earthing "maintenance-free"?</span>
+                            <span class="faq-icon text-cyan-400"><i class="fas fa-chevron-down"></i></span>
+                        </button>
+                        <div class="faq-answer px-6 text-gray-400">
+                            Our systems use non-corrosive electrodes and a proprietary backfill compound that doesn't leach or dissolve over time, unlike traditional charcoal and salt pits. This ensures stable, long-term performance without needing periodic re-charging or replacement.
+                        </div>
+                    </div>
+                     <div class="faq-item bg-gray-900 border border-gray-800 rounded-lg">
+                        <button class="faq-question w-full flex justify-between items-center text-left p-6">
+                            <span class="text-lg font-semibold text-white">Do I need a lightning arrester for my home?</span>
+                            <span class="faq-icon text-cyan-400"><i class="fas fa-chevron-down"></i></span>
+                        </button>
+                        <div class="faq-answer px-6 text-gray-400">
+                            It depends on your location, building height, and the prevalence of thunderstorms. In high-risk areas, a lightning arrester is a crucial safety measure to protect your structure and expensive electronic appliances from a direct strike. We recommend a site assessment for a definitive answer.
+                        </div>
+                    </div>
+                     <div class="faq-item bg-gray-900 border border-gray-800 rounded-lg">
+                        <button class="faq-question w-full flex justify-between items-center text-left p-6">
+                            <span class="text-lg font-semibold text-white">What is the difference between Earthing and Grounding?</span>
+                            <span class="faq-icon text-cyan-400"><i class="fas fa-chevron-down"></i></span>
+                        </button>
+                        <div class="faq-answer px-6 text-gray-400">
+                            While often used interchangeably, "earthing" typically refers to connecting the non-current-carrying parts of equipment to the earth for safety against shocks. "Grounding" refers to connecting the neutral point of a power system to the earth, mainly for system protection. Both are critical components of electrical safety.
+                        </div>
+                    </div>
+                    <div class="faq-item bg-gray-900 border border-gray-800 rounded-lg">
+                        <button class="faq-question w-full flex justify-between items-center text-left p-6">
+                            <span class="text-lg font-semibold text-white">How long do your earthing electrodes last?</span>
+                            <span class="faq-icon text-cyan-400"><i class="fas fa-chevron-down"></i></span>
+                        </button>
+                        <div class="faq-answer px-6 text-gray-400">
+                            Our advanced electrodes, such as the copper-bonded rods, are designed for a very long operational life, typically exceeding 15-20 years. The high-quality materials and manufacturing process provide excellent corrosion resistance, ensuring durability even in harsh soil conditions.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solution Advisor Section -->
+        <section id="advisor" class="py-28 bg-gray-900 text-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl font-poppins font-bold section-title center-title text-white" data-lang-key="advisorTitle">Solution Advisor</h2>
+                <p class="text-lg text-slate-300 max-w-3xl mx-auto mt-8" data-lang-key="advisorSubtitle">Unsure which products fit your needs? Describe your project, and our intelligent advisor will provide a preliminary recommendation instantly.</p>
+                <div class="mt-12 max-w-3xl mx-auto">
+                    <div class="bg-gray-800 p-8 rounded-xl shadow-2xl backdrop-blur-sm border border-white/20">
+                        <textarea id="project-description" rows="5" class="w-full p-4 border-2 border-transparent rounded-lg text-white bg-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-400 transition" placeholder="e.g., 'I'm developing a data center in Hyderabad with sensitive servers. The soil is mostly clay. We need top-tier lightning and earthing protection.'"></textarea>
+                        <button id="get-recommendation-btn" class="mt-6 w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-md transition duration-300 transform hover:scale-105 shadow-lg hover:shadow-indigo-500/50">Analyze Project &nbsp; <i class="fas-solid fa-wand-magic-sparkles"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Blog / Updates Section -->
+        <section id="blog" class="py-28 bg-gray-950">
+            <div class="container mx-auto px-6">
+                <div class="text-center">
+                    <h2 class="text-4xl font-poppins font-bold section-title center-title text-white" data-lang-key="blogTitle">Latest News & Insights</h2>
+                </div>
+                <div id="blog-posts-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mt-16">
+                    <div class="bg-gray-900 rounded-xl overflow-hidden card-hover fade-in-up border border-gray-800">
+                        <div class="w-full h-56 bg-gray-800 flex items-center justify-center"><i class="fas fa-mountain text-5xl text-gray-600"></i></div>
+                        <div class="p-8">
+                            <p class="text-sm text-gray-400 mb-2">August 05, 2025</p>
+                            <h3 class="text-2xl font-poppins font-bold mb-4 text-white" data-lang-key="post1Title">Soil Resistivity: The Foundation of Earthing</h3>
+                            <button class="read-more-btn font-bold text-indigo-500 hover:text-indigo-400" data-post-id="1">Read More &rarr;</button>
+                        </div>
+                    </div>
+                    <div class="bg-gray-900 rounded-xl overflow-hidden card-hover fade-in-up border border-gray-800" style="animation-delay: 0.2s;">
+                        <div class="w-full h-56 bg-gray-800 flex items-center justify-center"><i class="fas fa-users text-5xl text-gray-600"></i></div>
+                        <div class="p-8">
+                            <p class="text-sm text-gray-400 mb-2">July 21, 2025</p>
+                            <h3 class="text-2xl font-poppins font-bold mb-4 text-white" data-lang-key="post2Title">Venkatadri to Showcase at Elecrama 2026</h3>
+                             <button class="read-more-btn font-bold text-indigo-500 hover:text-indigo-400" data-post-id="2">Read More &rarr;</button>
+                        </div>
+                    </div>
+                    <div class="bg-gray-900 rounded-xl overflow-hidden card-hover fade-in-up border border-gray-800" style="animation-delay: 0.4s;">
+                        <div class="w-full h-56 bg-gray-800 flex items-center justify-center"><i class="fas fa-solar-panel text-5xl text-gray-600"></i></div>
+                        <div class="p-8">
+                            <p class="text-sm text-gray-400 mb-2">June 15, 2025</p>
+                            <h3 class="text-2xl font-poppins font-bold mb-4 text-white" data-lang-key="post3Title">Protecting India's Solar Farms</h3>
+                             <button class="read-more-btn font-bold text-indigo-500 hover:text-indigo-400" data-post-id="3">Read More &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Careers Section -->
+        <section id="careers" class="py-28 bg-gray-900 text-white">
+            <div class="container mx-auto px-6 text-center">
+                <i class="fas fa-users text-5xl text-indigo-400 mb-6"></i>
+                <h2 class="text-4xl font-poppins font-bold section-title center-title text-white" data-lang-key="careersTitle">Join Our Team</h2>
+                <p class="text-lg text-slate-300 max-w-3xl mx-auto mt-8" data-lang-key="careersSubtitle">We are always looking for passionate, talented individuals to join our mission of making India safer. If you are driven by innovation and excellence, we want to hear from you.</p>
+                <div class="mt-12">
+                     <a href="#contact" class="btn-primary" data-lang-key="careersButton">View Openings & Submit CV</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-28 bg-gray-950">
+            <div class="container mx-auto px-6">
+                <div class="text-center">
+                    <h2 class="text-4xl font-poppins font-bold section-title center-title text-white" data-lang-key="contactTitle">Get In Touch</h2>
+                </div>
+                <div class="lg:flex lg:items-start lg:gap-12 mt-16">
+                    <div class="lg:w-2/5 fade-in-up">
+                        <div class="bg-gray-900 p-8 rounded-xl shadow-lg h-full border border-gray-800">
+                            <h3 class="text-2xl font-poppins font-bold mb-6 text-white" data-lang-key="contactDetailsTitle">Contact Details</h3>
+                            <div class="space-y-5 text-gray-300">
+                                <p class="flex items-start"><i class="fas fa-map-marker-alt w-6 text-indigo-500 mt-1 text-xl"></i><span class="ml-4" data-lang-key="address">201, Balaji Nagar, Kukatpally, Hyderabad, Telangana, India</span></p>
+                                <p class="flex items-center"><i class="fas fa-envelope w-6 text-indigo-500 text-xl"></i><a href="https://mail.google.com/mail/?view=cm&fs=1&to=vengineers9@gmail.com" target="_blank" rel="noopener" class="ml-4 hover:text-indigo-400">vengineers9@gmail.com</a></p>
+                                <div class="flex items-start"><i class="fas fa-phone-alt w-6 text-indigo-500 mt-1 text-xl"></i>
+                                    <div class="ml-4 flex flex-col">
+                                        <a href="tel:+919246067549" class="hover:text-indigo-400">+91 92460 67549</a>
+                                        <a href="tel:+919642046611" class="hover:text-indigo-400">+91 96420 46611</a>
+                                        <a href="tel:+919618164408" class="hover:text-indigo-400">+91 96181 64408</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-12 lg:mt-0 lg:w-3/5 fade-in-up" style="animation-delay: 0.2s;">
+                        <form id="contact-form" class="bg-gray-900 p-8 rounded-xl shadow-lg border border-gray-800" novalidate>
+                            <h3 class="text-2xl font-poppins font-bold mb-6 text-white" data-lang-key="contactFormTitle">Send Us a Message</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label for="name" class="block mb-2 font-bold text-gray-300" data-lang-key="formName">Full Name <span class="text-red-500">*</span></label>
+                                    <input type="text" id="name" name="name" required class="form-input w-full px-4 py-3 bg-gray-800 border-2 border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition text-white">
+                                    <p id="name-error" class="error-message hidden" data-lang-key="formNameError">Please enter your full name.</p>
+                                </div>
+                                <div>
+                                    <label for="email" class="block mb-2 font-bold text-gray-300" data-lang-key="formEmail">Email Address <span class="text-red-500">*</span></label>
+                                    <input type="email" id="email" name="email" required class="form-input w-full px-4 py-3 bg-gray-800 border-2 border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition text-white">
+                                    <p id="email-error" class="error-message hidden" data-lang-key="formEmailError">Please enter a valid email address.</p>
+                                </div>
+                            </div>
+                            <div class="mb-6">
+                                <label for="subject" class="block mb-2 font-bold text-gray-300" data-lang-key="formSubject">Subject <span class="text-red-500">*</span></label>
+                                <input type="text" id="subject" name="subject" required class="form-input w-full px-4 py-3 bg-gray-800 border-2 border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition text-white">
+                                <p id="subject-error" class="error-message hidden" data-lang-key="formSubjectError">Please enter a subject.</p>
+                            </div>
+                            <div class="mb-6">
+                                <label for="message" class="block mb-2 font-bold text-gray-300" data-lang-key="formMessage">Message <span class="text-red-500">*</span></label>
+                                <textarea id="message" name="message" rows="6" required class="form-input w-full px-4 py-3 bg-gray-800 border-2 border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition text-white"></textarea>
+                                <p id="message-error" class="error-message hidden" data-lang-key="formMessageError">Please enter your message.</p>
+                            </div>
+                            <button type="submit" id="contact-submit-btn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-md transition duration-300 transform hover:scale-105 disabled:bg-gray-500 disabled:cursor-not-allowed disabled:scale-100" disabled data-lang-key="formSubmitButton">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black text-slate-300 pt-20 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <div class="fade-in-up">
+                    <h4 class="text-2xl font-poppins font-bold text-white mb-4" data-lang-key="footerCompanyName">Venkatadri Engineering Solutions</h4>
+                    <p class="text-slate-400" data-lang-key="footerCompanyDesc">Your trusted partner in advanced earthing and lightning protection.</p>
+                    <div class="mt-6 flex space-x-5">
+                        <a href="#" class="social-icon" style="--brand-color: #1877F2;" title="Facebook"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="#" class="social-icon" style="--brand-color: #14171A;" title="X (formerly Twitter)"><i class="fa-brands fa-x-twitter text-xl"></i></a>
+                        <a href="#" class="social-icon" style="--brand-color: #0A66C2;" title="LinkedIn"><i class="fab fa-linkedin-in text-xl"></i></a>
+                        <a href="#" class="social-icon" style="--brand-color: #E4405F;" title="Instagram"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="social-icon" style="--brand-color: #FF0000;" title="YouTube"><i class="fab fa-youtube text-xl"></i></a>
+                        <a href="https://wa.me/919246067549" class="social-icon" style="--brand-color: #25D366;" title="WhatsApp"><i class="fab fa-whatsapp text-xl"></i></a>
+                    </div>
+                </div>
+                <div class="fade-in-up">
+                    <h4 class="text-xl font-poppins font-bold text-white mb-4" data-lang-key="footerQuickLinks">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#about" class="hover:text-indigo-400 transition" data-lang-key="navAbout">About</a></li>
+                        <li><a href="#projects" class="hover:text-indigo-400 transition" data-lang-key="navProjects">Projects</a></li>
+                        <li><a href="#faq" class="hover:text-indigo-400 transition" data-lang-key="navFaq">FAQ</a></li>
+                        <li><a href="#contact" class="hover:text-indigo-400 transition" data-lang-key="navContact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="lg:col-span-2 fade-in-up">
+                    <h4 class="text-xl font-poppins font-bold text-white mb-4" data-lang-key="footerNewsletter">Subscribe to Our Newsletter</h4>
+                    <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3" novalidate>
+                        <div class="w-full">
+                            <input type="email" id="newsletter-email" placeholder="Enter your email" required class="form-input w-full px-4 py-3 rounded-md bg-gray-800 text-white border-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                             <p id="newsletter-error" class="error-message hidden" data-lang-key="formEmailError">Please enter a valid email.</p>
+                        </div>
+                        <button type="submit" id="newsletter-submit-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-md transition disabled:bg-gray-500 disabled:cursor-not-allowed" disabled data-lang-key="footerSubscribeButton">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="mt-16 border-t border-gray-800 pt-8 text-center text-slate-500 text-sm">
+                <p>&copy; 2025 Venkatadri Engineering Solutions. All Rights Reserved. | <button class="footer-link hover:text-indigo-400" data-content-id="terms">Terms & Conditions</button> | <button class="footer-link hover:text-indigo-400" data-content-id="privacy">Privacy Policy</button></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Structure -->
+    <div id="main-modal" class="modal-backdrop">
+        <div class="modal-content">
+            <div id="modal-loader" class="flex justify-center items-center">
+                <div class="loader"></div>
+            </div>
+            <div id="modal-result" class="hidden">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 id="modal-title" class="text-3xl font-poppins font-bold">Modal Title</h3>
+                    <button id="close-modal-btn" class="text-gray-400 hover:text-gray-200 text-3xl leading-none">&times;</button>
+                </div>
+                <div id="modal-body" class="prose prose-p:my-2 prose-headings:my-3 max-w-none text-gray-300 prose-strong:text-white prose-a:text-indigo-400 hover:prose-a:text-indigo-300 prose-li:my-1">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Accessibility Panel -->
+    <div id="accessibility-fab" class="fixed bottom-5 right-5 z-50">
+        <button id="open-accessibility-panel" class="bg-indigo-600 text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center">
+            <i class="fas fa-universal-access text-2xl"></i>
+        </button>
+    </div>
+    <div id="accessibility-panel" class="fixed top-0 right-0 h-full w-80 bg-gray-800 shadow-2xl z-50 p-6 transform translate-x-full">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-xl font-bold text-white">Accessibility</h3>
+            <button id="close-accessibility-panel" class="text-gray-400 hover:text-white">&times;</button>
+        </div>
+        <div class="mb-6">
+            <h4 class="font-semibold mb-2 text-white">Theme</h4>
+            <div class="flex space-x-2">
+                <button data-theme="light" class="theme-btn flex-1 bg-gray-200 text-black rounded p-2">Light</button>
+                <button data-theme="dark" class="theme-btn flex-1 bg-gray-900 text-white rounded p-2">Dark</button>
+                <button data-theme="auto" class="theme-btn flex-1 bg-gray-600 text-white rounded p-2">Auto</button>
+            </div>
+        </div>
+        <button id="reset-accessibility" class="w-full bg-red-600 hover:bg-red-700 text-white rounded p-2">Reset Settings</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- DOM Elements ---
+            const mainNav = document.getElementById('main-nav');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const getRecommendationBtn = document.getElementById('get-recommendation-btn');
+            const mainModal = document.getElementById('main-modal');
+            const modalLoader = document.getElementById('modal-loader');
+            const modalResult = document.getElementById('modal-result');
+            const modalTitle = document.getElementById('modal-title');
+            const modalBody = document.getElementById('modal-body');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const contactForm = document.getElementById('contact-form');
+            const newsletterForm = document.getElementById('newsletter-form');
+            
+            // --- Mobile Menu ---
+            mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            mobileMenu.addEventListener('click', (e) => {
+                if (e.target.classList.contains('mobile-nav-link')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+
+            // --- Modal Controls ---
+            const showModal = (isLoading = true) => {
+                mainModal.classList.add('active');
+                if (isLoading) {
+                    modalLoader.style.display = 'flex';
+                    modalResult.style.display = 'none';
+                } else {
+                    modalLoader.style.display = 'none';
+                    modalResult.style.display = 'block';
+                }
+            };
+            const hideModal = () => mainModal.classList.remove('active');
+            const setModalContent = (title, bodyHtml) => {
+                modalTitle.textContent = title;
+                modalBody.innerHTML = bodyHtml;
+                showModal(false);
+            };
+            closeModalBtn.addEventListener('click', hideModal);
+            mainModal.addEventListener('click', (e) => {
+                if (e.target === mainModal) hideModal();
+            });
+
+            // --- Gemini API Call ---
+            const callGeminiAPI = async (prompt, retries = 3) => {
+                const apiKey = ""; // Injected by environment
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                const payload = { contents: [{ parts: [{ text: prompt }] }] };
+                for (let i = 0; i < retries; i++) {
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                        const result = await response.json();
+                        if (result.candidates?.[0]?.content?.parts?.[0]?.text) {
+                            return result.candidates[0].content.parts[0].text;
+                        }
+                        throw new Error("Invalid API response.");
+                    } catch (error) {
+                        if (i === retries - 1) {
+                            console.error(`API call failed:`, error);
+                            return `Error: Could not get a response. Please try again later.`;
+                        }
+                        await new Promise(res => setTimeout(res, Math.pow(2, i) * 1000));
+                    }
+                }
+            };
+
+            // --- Knowledge Center (Daily Tips/Facts) ---
+            const tipEl = document.getElementById('tip-text');
+            const factEl = document.getElementById('fact-text');
+            const refreshTipBtn = document.getElementById('refresh-tip-btn');
+            const refreshFactBtn = document.getElementById('refresh-fact-btn');
+            const today = new Date().toISOString().split('T')[0];
+
+            const fetchAndCache = async (key, prompt, element, force = false) => {
+                const cachedData = JSON.parse(localStorage.getItem(key));
+                if (cachedData && cachedData.date === today && !force) {
+                    element.textContent = `"${cachedData.text}"`;
+                    return;
+                }
+
+                element.innerHTML = '<div class="loader !w-8 !h-8 !border-4 mx-auto"></div>';
+                const text = await callGeminiAPI(prompt);
+                const data = { text, date: today };
+                localStorage.setItem(key, JSON.stringify(data));
+                element.textContent = `"${text}"`;
+            };
+
+            const initKnowledgeCenter = () => {
+                fetchAndCache('dailyTip', "Generate a short, practical electrical safety tip (1-2 sentences) for India.", tipEl);
+                fetchAndCache('dailyFact', "Generate a single, interesting fact about electrical engineering or lightning (1-2 sentences).", factEl);
+            };
+            
+            initKnowledgeCenter();
+
+            refreshTipBtn.addEventListener('click', () => {
+                fetchAndCache('dailyTip', "Generate a different, short, practical electrical safety tip (1-2 sentences) for India.", tipEl, true);
+            });
+
+            refreshFactBtn.addEventListener('click', () => {
+                fetchAndCache('dailyFact', "Generate a different, single, interesting fact about electrical engineering or lightning (1-2 sentences).", factEl, true);
+            });
+
+            document.querySelectorAll('.kc-tab-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    document.querySelectorAll('.kc-tab-btn').forEach(btn => {
+                        btn.classList.remove('border-cyan-500', 'text-white', 'border-pink-500');
+                        btn.classList.add('border-transparent', 'text-gray-400');
+                    });
+                     const isTip = button.id === 'show-tips-btn';
+                    button.classList.add(isTip ? 'border-cyan-500' : 'border-pink-500', 'text-white');
+                    button.classList.remove('border-transparent', 'text-gray-400');
+                    
+                    document.querySelectorAll('.kc-content').forEach(content => content.classList.add('hidden'));
+                    document.getElementById(button.dataset.target).classList.remove('hidden');
+                });
+            });
+
+            // --- Solution Advisor ---
+            getRecommendationBtn.addEventListener('click', async () => {
+                const description = document.getElementById('project-description').value.trim();
+                if (!description) {
+                    setModalContent("Input Required", "<p>Please describe your project in the text area.</p>");
+                    return;
+                }
+                showModal(true);
+                const prompt = `You are a Solutions Advisor for Venkatadri Engineering Solutions, an Indian manufacturer of earthing/lightning protection. A client described their project: "${description}". Provide a preliminary product recommendation in Markdown. Structure it with headings for Earthing, Lightning Protection, and Surge Protection, each with a recommended product and a brief 'Reasoning' tied to the client's description. Conclude with 'Next Steps'.`;
+                const recommendation = await callGeminiAPI(prompt);
+                let htmlRec = recommendation.replace(/### (.*)/g, '<h3>$1</h3>').replace(/\*\*(.*)\*\*/g, '<strong>$1</strong>').replace(/\* (.*)/g, '<li>$1</li>').replace(/(\r\n|\n|\r)/gm, "<br>");
+                setModalContent("Solution Recommendation", htmlRec);
+            });
+
+            // --- Projects Section Tabs ---
+            document.querySelectorAll('.project-tab-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    document.querySelectorAll('.project-tab-btn').forEach(btn => {
+                        btn.classList.remove('border-cyan-500', 'text-white');
+                        btn.classList.add('border-transparent', 'text-gray-400');
+                    });
+                    button.classList.add('border-cyan-500', 'text-white');
+                    button.classList.remove('border-transparent', 'text-gray-400');
+                    document.querySelectorAll('.project-content').forEach(content => content.classList.add('hidden'));
+                    document.getElementById(button.dataset.target).classList.remove('hidden');
+                });
+            });
+
+            // --- FAQ Accordion ---
+            document.querySelectorAll('.faq-question').forEach(button => {
+                button.addEventListener('click', () => {
+                    const item = button.closest('.faq-item');
+                    item.classList.toggle('open');
+                });
+            });
+
+            // --- Blog & Footer Link Modal Logic ---
+            const contentStore = {
+                '1': { title: "Soil Resistivity: The Foundation of Earthing", content: `<p>In India, where terrain varies from the rocky Deccan Plateau to the alluvial plains of the Ganges, understanding soil resistivity is the bedrock of effective electrical safety. A low-resistance path to earth is critical for dissipating fault currents and lightning strikes safely. Our <strong>Advanced Earthing Compound</strong> drastically reduces soil resistivity, ensuring a reliable, long-lasting, and maintenance-free earthing system, regardless of the geographical challenges.</p>` },
+                '2': { title: "Venkatadri at Elecrama 2026", content: `<p>Venkatadri Engineering Solutions is thrilled to announce our participation in <strong>Elecrama 2026</strong>. We will be showcasing our complete range of BIS-certified products, including live demonstrations of our Copper Bonded Rods, Advanced Earthing Compound, and ESE Lightning Arresters. Our team of expert engineers will be on hand to discuss your specific project requirements.</p>` },
+                '3': { title: "Protecting India's Solar Farms", content: `<p>As India expands its solar capacity, protecting these valuable assets is critical. We provide a multi-layered protection strategy: <strong>ESE Lightning Arresters</strong> to intercept direct strikes, an <strong>Advanced Earthing System</strong> to dissipate energy, and <strong>Surge Protection Devices (SPDs)</strong> to protect inverters and critical equipment from destructive power surges.</p>` },
+                'terms': { title: "Terms & Conditions", content: `<p>Welcome to Venkatadri Engineering Solutions. If you continue to browse and use this website, you are agreeing to comply with and be bound by our terms and conditions of use. The content of this website is for your general information and use only and is subject to change without notice. Your use of any information or materials on this website is entirely at your own risk.</p>` },
+                'privacy': { title: "Privacy Policy", content: `<p>We are committed to ensuring that your privacy is protected. Should we ask you to provide certain information by which you can be identified when using this website, it will only be used in accordance with this privacy statement. We are committed to ensuring that your information is secure and have put in place suitable procedures to safeguard the information we collect online.</p>` }
+            };
+            document.body.addEventListener('click', (e) => {
+                const target = e.target.closest('.read-more-btn, .footer-link');
+                if (target) {
+                    const content = contentStore[target.dataset.postId || target.dataset.contentId];
+                    if (content) setModalContent(content.title, content.content);
+                }
+            });
+
+            // --- Form Validation & Submission ---
+            const contactSubmitBtn = document.getElementById('contact-submit-btn');
+            const newsletterSubmitBtn = document.getElementById('newsletter-submit-btn');
+
+            const validateAndToggleButton = (form, button) => {
+                const inputs = Array.from(form.querySelectorAll('[required]'));
+                const isFormValid = inputs.every(input => {
+                    if (input.type === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value);
+                    return input.value.trim() !== '';
+                });
+                button.disabled = !isFormValid;
+            };
+
+            contactForm.addEventListener('input', () => validateAndToggleButton(contactForm, contactSubmitBtn));
+            newsletterForm.addEventListener('input', () => validateAndToggleButton(newsletterForm, newsletterSubmitBtn));
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+
+                const mailtoLink = `mailto:vengineers9@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
+                
+                window.location.href = mailtoLink;
+
+                setModalContent("Message Ready", "<p>Your email client should now be open. Please review and send your message. Thank you for contacting us!</p>");
+                contactForm.reset();
+                contactSubmitBtn.disabled = true;
+            });
+
+            newsletterForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                setModalContent("Subscription Successful!", `<p>Thank you for subscribing! You will now receive updates at <strong>${document.getElementById('newsletter-email').value}</strong>.</p>`);
+                newsletterForm.reset();
+                newsletterSubmitBtn.disabled = true;
+            });
+
+            // --- Active Nav Link on Scroll ---
+            const sections = document.querySelectorAll('main section');
+            const navLinks = document.querySelectorAll('#main-nav a');
+            const observerOptions = { rootMargin: "-50% 0px -50% 0px" };
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.toggle('active', link.hash === `#${entry.target.id}`);
+                        });
+                    }
+                });
+            }, observerOptions);
+            sections.forEach(sec => sectionObserver.observe(sec));
+
+            // --- Fade-in Animation on Scroll ---
+            const faders = document.querySelectorAll('.fade-in-up');
+            const faderObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            faders.forEach(fader => faderObserver.observe(fader));
+            
+            // --- Accessibility Panel ---
+            const accessibilityPanel = document.getElementById('accessibility-panel');
+            document.getElementById('open-accessibility-panel').addEventListener('click', () => accessibilityPanel.classList.remove('translate-x-full'));
+            document.getElementById('close-accessibility-panel').addEventListener('click', () => accessibilityPanel.classList.add('translate-x-full'));
+            const applyTheme = (theme) => {
+                if (theme === 'auto') {
+                    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    document.documentElement.classList.toggle('theme-light', !prefersDark);
+                } else {
+                    document.documentElement.classList.toggle('theme-light', theme === 'light');
+                }
+            };
+            document.querySelectorAll('.theme-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const theme = button.dataset.theme;
+                    localStorage.setItem('theme', theme);
+                    applyTheme(theme);
+                });
+            });
+            document.getElementById('reset-accessibility').addEventListener('click', () => {
+                localStorage.removeItem('theme');
+                window.location.reload();
+            });
+            applyTheme(localStorage.getItem('theme') || 'dark');
+        });
+    </script>
+
+</body>
+</html>
